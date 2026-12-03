@@ -35,9 +35,9 @@
 
 ## :scroll: 発掘エピソード
 
-[OSDN（SourceForge）ミラーサイト](https://ftp.iij.ad.jp/pub/sourceforge.jp/scmarchive/g/storedframework/svn/storedframework/47/104debb3fb9983ef129b2114f9176daea7820e027-c33d-0410-9ac6-8a29e60c177b/)から回収。
+[OSDN（SourceForge）ミラーサイト](https://ftp.iij.ad.jp/pub/sourceforge.jp/scmarchive/g/storedframework/svn/storedframework/47/104debb3fb9983ef129b2114f9176daea7820e027-c33d-0410-9ac6-8a29e60c177b/)から発掘。
 
-SourceForge.jp（のちの OSDN）で公開していた Subversion リポジトリのアーカイブが、IIJ のミラーサーバーに残っていたものを掘り起こしました。
+SourceForge.jp（のちの OSDN）で公開していた Subversion リポジトリのアーカイブが、IIJ のミラーサーバーに残っていたものを掘り起こしました。<br/>
 ソースに残る `$Id$` キーワードから、当時の開発の足跡をたどることができます。
 
 | 年 | 出来事 |
@@ -46,13 +46,13 @@ SourceForge.jp（のちの OSDN）で公開していた Subversion リポジト�
 | **2006** | Spring Framework 連携モジュール `stored-spring` 誕生 |
 | **2007-10-31** | r14 — `readme.txt` にモジュール構成を記す |
 | **2009** | Oracle の各種型（STRUCT / ARRAY / LOB / INTERVAL など）を扱う `*Builder` 群を整備 |
-| **2009-04-01** | r470 — 確認できる最終リビジョン。ここで開発は止まる |
+| **2009-04-01** | r470 — 確認できる最終リビジョン。<br/>ここで開発は止まる |
 
 ### :construction: そして頓挫へ — 「この型は何？」
 
-実装は一通り完了していました。それでも、このフレームワークがリリースされることはありませんでした。
+実装は一通り完了していました。<br/>それでも、このフレームワークがリリースされることはありませんでした。
 
-Stored Framework は、DB のデータ型ごとに専用の `*Builder` クラスを用意して `CallableStatement` へのバインドを行う設計です。
+Stored Framework は、DB のデータ型ごとに専用の `*Builder` クラスを用意して `CallableStatement` へのバインドを行う設計です。<br/>
 Oracle 用だけでも、これだけの Builder が並んでいます。
 
 ```
@@ -63,23 +63,23 @@ OpaqueBuilder       RawBuilder          RefBuilder            SQLDataBuilder
 StructBuilder       TimeStampBuilder    TimeStampLtzBuilder   TimeStampTzBuilder
 ```
 
-`NUMBER` や `VARCHAR2`、`DATE` なら業務で毎日のように使います。
+`NUMBER` や `VARCHAR2`、`DATE` なら業務で毎日のように使います。<br/>
 ところが網羅しようとすると、`BFILE`、`REF`、`MLSLABEL`、`INTERVAL DAY TO SECOND`、`TIMESTAMP WITH LOCAL TIME ZONE` など、**普段の業務ではまず出会わない型**が次々に現れます。
 
-中でも手強かったのが **`OPAQUE`** 型です。
-英語のマニュアルを探しても記載は数行しかなく、実質的に未知の型でした。
+中でも手強かったのが **`OPAQUE`** 型です。<br/>
+英語のマニュアルを探しても記載は数行しかなく、実質的に未知の型でした。<br/>
 JDBC ドライバー（`ojdbc14`）を熟読して何とか `OpaqueBuilder` を実装したものの、
 **実際にこの型を使ったデータを用意して動作を確かめる手段がありませんでした**。
 
-実装はできた。でも検証できない。
+実装はできた、、、でも検証できない。。。<br/>
 検証できないものをフレームワークとして世に出すわけにはいかず、プロジェクトはここで頓挫しました。
 
-> 型を網羅するという目標そのものが、検証という壁に阻まれた。
+> 型を網羅するという目標そのものが、検証という壁に阻まれた。<br/>
 > SourceForge のミラーに眠っていたのは、そんな「完成していたのに完成しなかった」フレームワークです。
 
 > [!NOTE]
 > `project/readme.txt` には `stored-unit` / `stored-web-struts` と書かれていますが、実際のディレクトリは
-> `sample-unit` / `sample-web-struts2` です。Struts 1 → Struts 2 へ移行した名残がそのまま残っています。
+> `sample-unit` / `sample-web-struts2` です。<br/>Struts 1 → Struts 2 へ移行した名残がそのまま残っています。
 
 ---
 
@@ -94,7 +94,7 @@ JDBC の `CallableStatement` を直接扱う代わりに、
 
 するだけで、`{call ...}` / `{? = call ...}` の組み立て、パラメータのバインド、結果セットのマッピングまでをフレームワークが肩代わりします。
 
-DB ごとの差異は **ハンドラ** に閉じ込めており、Oracle / MySQL / PostgreSQL を同じ API で扱えます。
+DB ごとの差異は **ハンドラ** に閉じ込めており、Oracle / MySQL / PostgreSQL を同じ API で扱えます。<br/>
 Spring Framework の `JdbcTemplate` 風に使える `StoredRunnerTemplate` / `StoredRunnerDaoSupport` も用意しています。
 
 ---
@@ -130,13 +130,13 @@ StoredRunnerTemplate (stored-spring)          StoredRunner (stored-core)
 
 | モジュール | 責務 |
 |---|---|
-| **project** | マルチプロジェクトのルート。共通ビルド設定と DDL・ストアド定義（各 DB） |
-| **stored-core** | コア。`Stored` / `StoredRunner` / `Parameters` / `Binding` / `StatementBuilder` |
+| **project** | マルチプロジェクトのルート。<br/>共通ビルド設定と DDL・ストアド定義（各 DB） |
+| **stored-core** | コア。<br/>`Stored` / `StoredRunner` / `Parameters` / `Binding` / `StatementBuilder` |
 | **stored-jaxb** | 設定 XML（`stored.xsd` / `property.xsd`）の JAXB バインディングと読み込みサービス |
-| **stored-oracle** | Oracle 用ハンドラ。STRUCT・ARRAY・REF・SQLData・BLOB/CLOB/BFILE・INTERVAL・TIMESTAMP TZ/LTZ・BINARY_FLOAT/DOUBLE など |
+| **stored-oracle** | Oracle 用ハンドラ。<br/>STRUCT・ARRAY・REF・SQLData・BLOB/CLOB/BFILE・INTERVAL・TIMESTAMP TZ/LTZ・BINARY_FLOAT/DOUBLE など |
 | **stored-mysql** | MySQL 用ハンドラ |
-| **stored-postgresql** | PostgreSQL 用ハンドラ。ARRAY・bytea・ラージオブジェクト・PGobject など |
-| **stored-spring** | Spring 連携。`StoredRunnerFactoryBean` / `StoredRunnerTemplate` / `StoredRunnerDaoSupport` |
+| **stored-postgresql** | PostgreSQL 用ハンドラ。<br/>ARRAY・bytea・ラージオブジェクト・PGobject など |
+| **stored-spring** | Spring 連携。<br/>`StoredRunnerFactoryBean` / `StoredRunnerTemplate` / `StoredRunnerDaoSupport` |
 | **sample-unit** | 単体実行サンプル（`StoredMain <mysql\|oracle\|postgresql>`） |
 | **sample-web-struts2** | Web アプリサンプル（Struts 2 + Spring + Tiles 2） |
 
@@ -264,8 +264,8 @@ Oracle のオブジェクト型は、配列のまま `parameters.in("TEST_OBJ", 
 ## :rocket: セットアップ（当時の手順）
 
 > [!WARNING]
-> ビルドは **Maven 1.x**（`project.xml` / `maven.xml` / `project.properties`）を前提としています。
-> 現行の Maven 3 系ではそのままビルドできないため、動かす場合は `pom.xml` への移行が必要です。
+> ビルドは **Maven 1.x**（`project.xml` / `maven.xml` / `project.properties`）を前提としています。<br/>
+> 現行の Maven 3 系ではそのままビルドできないため、動かす場合は `pom.xml` への移行が必要です。<br/>
 > また `ojdbc14` などは Maven Central から取得できないため、別途ローカルリポジトリへの登録が必要です。
 
 ### 1. スキーマとストアドの作成
@@ -301,9 +301,3 @@ java org.stored.sample.StoredMain oracle      # mysql / postgresql も可
 
 `sample-web-struts2/src/webapp/WEB-INF/database.properties` で接続先と `database.type` を設定し、
 WAR を Tomcat 5.5 などのサーブレットコンテナにデプロイします。
-
----
-
-## :bust_in_silhouette: 作者
-
-**Satoshi Nagashiba** — Copyright (C) 2005-2009 Satoshi Nagashiba, All Rights Reserved.
