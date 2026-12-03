@@ -1,0 +1,490 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- $Id: stored-config-oracle.xml 418 2009-01-23 06:55:25Z nagashiba $ -->
+
+<!--
+	<stored>
+		<id>任意のID</id>
+		<type>procedure/function</type>
+		<name>ストアド名</name>
+		<args>in/out/inout</args>
+		<result>戻り値やOUTパラメータをバインドするマッピングクラス名（省略可）</result>
+	</stored>
+-->
+
+<!-- ORACLE -->
+<stored-config handler="org.stored.sql.handler.OracleHandler">
+
+	<stored>
+		<id>FIND_TEST_STRUCT</id>
+		<type>procedure</type>
+		<name>SELECT_PKG.FIND_TEST_TABLE</name>
+		<args>out</args>
+		<args>in</args>
+		<result>OracleTestTable</result>
+	</stored>
+
+	<stored>
+		<id>FIND_TEST_SQLDATA</id>
+		<type>procedure</type>
+		<name>SELECT_PKG.FIND_TEST_TABLE</name>
+		<args>out</args>
+		<args>in</args>
+		<result>OracleTestTable</result>
+	</stored>
+
+	<stored>
+		<id>FIND_TEST_ARRAY</id>
+		<type>procedure</type>
+		<name>SELECT_PKG.FIND_TEST_TABLE</name>
+		<args>out</args>
+		<args>in</args>
+		<result>OracleTestTable</result>
+	</stored>
+
+	<stored>
+		<id>FIND_TEST_TABLE_TYPE</id>
+		<type>procedure</type>
+		<name>SELECT_PKG.FIND_TEST_TABLE</name>
+		<args>out</args>
+		<args>in</args>
+		<result>OracleTestTable</result>
+	</stored>
+
+	<stored>
+		<id>FIND_TEST_VARCHAR</id>
+		<type>procedure</type>
+		<name>SELECT_PKG.FIND_TEST_TABLE</name>
+		<args>out</args>
+		<args>in</args>
+		<args>in</args>
+		<args>in</args>
+		<result>OracleTestTable</result>
+	</stored>
+
+	<stored>
+		<id>INSERT_TEST_TABLE</id>
+		<type>procedure</type>
+		<name>INSERT_PKG.INSERT_TEST_TABLE</name>
+		<args>in</args>
+	</stored>
+
+	<stored>
+		<id>UPDATE_TEST_TABLE</id>
+		<type>procedure</type>
+		<name>UPDATE_PKG.UPDATE_TEST_TABLE</name>
+		<args>in</args>
+	</stored>
+	
+	<stored>
+		<id>DELETE_TEST_TABLE</id>
+		<type>procedure</type>
+		<name>DELETE_PKG.DELETE_TEST_TABLE</name>
+		<args>in</args>
+	</stored>
+	
+	<stored>
+		<id>FIND_TEST_LOB</id>
+		<type>procedure</type>
+		<name>SELECT_PKG.FIND_TEST_LOB</name>
+		<args>out</args>
+		<args>in</args>
+		<args>in</args>
+		<result>OracleTestLob</result>
+	</stored>
+	
+	<stored>
+		<id>INSERT_TEST_LOB</id>
+		<type>procedure</type>
+		<name>INSERT_PKG.INSERT_TEST_LOB</name>
+		<args>in</args>
+		<args>in</args>
+		<args>in</args>
+	</stored>
+	
+	<stored>
+		<id>UPDATE_TEST_LOB</id>
+		<type>procedure</type>
+		<name>UPDATE_LOB_PKG.UPDATE_TEST_LOB</name>
+		<args>in</args>
+		<args>in</args>
+		<args>in</args>
+		<args>in</args>
+	</stored>
+
+	<stored>
+		<id>UPDATE_TEST_CLOB</id>
+		<type>procedure</type>
+		<name>UPDATE_PKG.UPDATE_TEST_CLOB</name>
+		<args>in</args>
+		<args>in</args>
+	</stored>
+
+	<stored>
+		<id>DELETE_TEST_LOB</id>
+		<type>procedure</type>
+		<name>DELETE_PKG.DELETE_TEST_LOB</name>
+		<args>in</args>
+	</stored>
+
+    <!-- FLOAT型 -->
+    <stored>
+		<id>FIND_TEST_FLOAT</id>
+		<type>procedure</type>
+		<name>SELECT_PKG.FIND_TEST_FLOAT</name>
+		<args>out</args>
+		<args>in</args>
+		<args>in</args>
+	</stored>
+    <stored>
+		<id>INSERT_TEST_FLOAT</id>
+		<type>procedure</type>
+		<name>INSERT_PKG.INSERT_TEST_FLOAT</name>
+		<args>in</args>
+	</stored>
+    <stored>
+		<id>UPDATE_TEST_FLOAT</id>
+		<type>procedure</type>
+		<name>UPDATE_PKG.UPDATE_TEST_FLOAT</name>
+		<args>in</args>
+		<args>in</args>
+	</stored>
+    <stored>
+		<id>DELETE_TEST_FLOAT</id>
+		<type>procedure</type>
+		<name>DELETE_PKG.DELETE_TEST_FLOAT</name>
+		<args>in</args>
+	</stored>
+
+    <!-- MLSLABEL型 -->
+    <stored>
+		<id>FIND_TEST_MLSLABEL</id>
+		<type>procedure</type>
+		<name>SELECT_PKG.FIND_TEST_MLSLABEL</name>
+		<args>out</args>
+		<args>in</args>
+		<args>in</args>
+	</stored>
+    <stored>
+		<id>INSERT_TEST_MLSLABEL</id>
+		<type>procedure</type>
+		<name>INSERT_PKG.INSERT_TEST_MLSLABEL</name>
+		<args>in</args>
+	</stored>
+    <stored>
+		<id>UPDATE_TEST_MLSLABEL</id>
+		<type>procedure</type>
+		<name>UPDATE_PKG.UPDATE_TEST_MLSLABEL</name>
+		<args>in</args>
+		<args>in</args>
+	</stored>
+    <stored>
+		<id>DELETE_TEST_MLSLABEL</id>
+		<type>procedure</type>
+		<name>DELETE_PKG.DELETE_TEST_MLSLABEL</name>
+		<args>in</args>
+	</stored>
+
+    <!-- RAW型 -->
+    <stored>
+		<id>FIND_TEST_RAW</id>
+		<type>procedure</type>
+		<name>SELECT_PKG.FIND_TEST_RAW</name>
+		<args>out</args>
+		<args>in</args>
+		<args>in</args>
+	</stored>
+    <stored>
+		<id>INSERT_TEST_RAW</id>
+		<type>procedure</type>
+		<name>INSERT_PKG.INSERT_TEST_RAW</name>
+		<args>in</args>
+	</stored>
+    <stored>
+		<id>UPDATE_TEST_RAW</id>
+		<type>procedure</type>
+		<name>UPDATE_PKG.UPDATE_TEST_RAW</name>
+		<args>in</args>
+		<args>in</args>
+	</stored>
+    <stored>
+		<id>DELETE_TEST_RAW</id>
+		<type>procedure</type>
+		<name>DELETE_PKG.DELETE_TEST_RAW</name>
+		<args>in</args>
+	</stored>
+
+    <!-- NCHAR型 -->
+    <stored>
+		<id>FIND_TEST_NCHAR</id>
+		<type>procedure</type>
+		<name>SELECT_PKG.FIND_TEST_NCHAR</name>
+		<args>out</args>
+		<args>in</args>
+		<args>in</args>
+		<result>OracleTestNchar</result>
+	</stored>
+    <stored>
+		<id>INSERT_TEST_NCHAR</id>
+		<type>procedure</type>
+		<name>INSERT_PKG.INSERT_TEST_NCHAR</name>
+		<args>in</args>
+	</stored>
+    <stored>
+		<id>UPDATE_TEST_NCHAR</id>
+		<type>procedure</type>
+		<name>UPDATE_PKG.UPDATE_TEST_NCHAR</name>
+		<args>in</args>
+		<args>in</args>
+	</stored>
+    <stored>
+		<id>DELETE_TEST_NCHAR</id>
+		<type>procedure</type>
+		<name>DELETE_PKG.DELETE_TEST_NCHAR</name>
+		<args>in</args>
+	</stored>
+
+    <!-- NVARCHAR2型 -->
+    <stored>
+		<id>FIND_TEST_NVARCHAR2</id>
+		<type>procedure</type>
+		<name>SELECT_PKG.FIND_TEST_NVARCHAR2</name>
+		<args>out</args>
+		<args>in</args>
+		<args>in</args>
+		<result>OracleTestNvarchar2</result>
+	</stored>
+    <stored>
+		<id>INSERT_TEST_NVARCHAR2</id>
+		<type>procedure</type>
+		<name>INSERT_PKG.INSERT_TEST_NVARCHAR2</name>
+		<args>in</args>
+	</stored>
+    <stored>
+		<id>UPDATE_TEST_NVARCHAR2</id>
+		<type>procedure</type>
+		<name>UPDATE_PKG.UPDATE_TEST_NVARCHAR2</name>
+		<args>in</args>
+		<args>in</args>
+	</stored>
+    <stored>
+		<id>DELETE_TEST_NVARCHAR2</id>
+		<type>procedure</type>
+		<name>DELETE_PKG.DELETE_TEST_NVARCHAR2</name>
+		<args>in</args>
+	</stored>
+
+    <!-- LONG型 -->
+    <stored>
+		<id>FIND_TEST_LONG</id>
+		<type>procedure</type>
+		<name>SELECT_PKG.FIND_TEST_LONG</name>
+		<args>out</args>
+		<args>in</args>
+		<args>in</args>
+		<result>OracleTestLong</result>
+	</stored>
+    <stored>
+		<id>INSERT_TEST_LONG</id>
+		<type>procedure</type>
+		<name>INSERT_PKG.INSERT_TEST_LONG</name>
+		<args>in</args>
+	</stored>
+    <stored>
+		<id>UPDATE_TEST_LONG</id>
+		<type>procedure</type>
+		<name>UPDATE_PKG.UPDATE_TEST_LONG</name>
+		<args>in</args>
+		<args>in</args>
+	</stored>
+    <stored>
+		<id>DELETE_TEST_LONG</id>
+		<type>procedure</type>
+		<name>DELETE_PKG.DELETE_TEST_LONG</name>
+		<args>in</args>
+	</stored>
+
+    <!-- ROWID型 -->
+    <stored>
+		<id>FIND_TEST_ROWID</id>
+		<type>procedure</type>
+		<name>SELECT_PKG.FIND_TEST_ROWID</name>
+		<args>out</args>
+		<args>in</args>
+		<args>in</args>
+		<result>OracleTestRowid</result>
+	</stored>
+    <stored>
+		<id>INSERT_TEST_ROWID</id>
+		<type>procedure</type>
+		<name>INSERT_PKG.INSERT_TEST_ROWID</name>
+		<args>in</args>
+	</stored>
+    <stored>
+		<id>UPDATE_TEST_ROWID</id>
+		<type>procedure</type>
+		<name>UPDATE_PKG.UPDATE_TEST_ROWID</name>
+		<args>in</args>
+		<args>in</args>
+	</stored>
+    <stored>
+		<id>DELETE_TEST_ROWID</id>
+		<type>procedure</type>
+		<name>DELETE_PKG.DELETE_TEST_ROWID</name>
+		<args>in</args>
+	</stored>
+
+    <!-- BFILE型 -->
+    <stored>
+		<id>FIND_TEST_BFILE</id>
+		<type>procedure</type>
+		<name>SELECT_PKG.FIND_TEST_BFILE</name>
+		<args>out</args>
+		<args>in</args>
+		<args>in</args>
+		<result>OracleTestBfile</result>
+	</stored>
+    <stored>
+		<id>INSERT_TEST_BFILE</id>
+		<type>procedure</type>
+		<name>INSERT_PKG.INSERT_TEST_BFILE</name>
+		<args>in</args>
+	</stored>
+    <stored>
+		<id>UPDATE_TEST_BFILE</id>
+		<type>procedure</type>
+		<name>UPDATE_PKG.UPDATE_TEST_BFILE</name>
+		<args>in</args>
+		<args>in</args>
+	</stored>
+    <stored>
+		<id>DELETE_TEST_BFILE</id>
+		<type>procedure</type>
+		<name>DELETE_PKG.DELETE_TEST_BFILE</name>
+		<args>in</args>
+	</stored>
+
+    <!-- BINARY_FLOAT型 -->
+    <stored>
+		<id>FIND_TEST_BINARY_FLOAT</id>
+		<type>procedure</type>
+		<name>SELECT_PKG.FIND_TEST_BINARY_FLOAT</name>
+		<args>out</args>
+		<args>in</args>
+		<args>in</args>
+		<result>OracleTestBinaryFloat</result>
+	</stored>
+    <stored>
+		<id>INSERT_TEST_BINARY_FLOAT</id>
+		<type>procedure</type>
+		<name>INSERT_PKG.INSERT_TEST_BINARY_FLOAT</name>
+		<args>in</args>
+	</stored>
+    <stored>
+		<id>UPDATE_TEST_BINARY_FLOAT</id>
+		<type>procedure</type>
+		<name>UPDATE_PKG.UPDATE_TEST_BINARY_FLOAT</name>
+		<args>in</args>
+		<args>in</args>
+	</stored>
+    <stored>
+		<id>DELETE_TEST_BINARY_FLOAT</id>
+		<type>procedure</type>
+		<name>DELETE_PKG.DELETE_TEST_BINARY_FLOAT</name>
+		<args>in</args>
+	</stored>
+
+    <!-- BINARY_DOUBLE型 -->
+    <stored>
+		<id>FIND_TEST_BINARY_DOUBLE</id>
+		<type>procedure</type>
+		<name>SELECT_PKG.FIND_TEST_BINARY_DOUBLE</name>
+		<args>out</args>
+		<args>in</args>
+		<args>in</args>
+		<result>OracleTestBinaryDouble</result>
+	</stored>
+    <stored>
+		<id>INSERT_TEST_BINARY_DOUBLE</id>
+		<type>procedure</type>
+		<name>INSERT_PKG.INSERT_TEST_BINARY_DOUBLE</name>
+		<args>in</args>
+	</stored>
+    <stored>
+		<id>UPDATE_TEST_BINARY_DOUBLE</id>
+		<type>procedure</type>
+		<name>UPDATE_PKG.UPDATE_TEST_BINARY_DOUBLE</name>
+		<args>in</args>
+		<args>in</args>
+	</stored>
+    <stored>
+		<id>DELETE_TEST_BINARY_DOUBLE</id>
+		<type>procedure</type>
+		<name>DELETE_PKG.DELETE_TEST_BINARY_DOUBLE</name>
+		<args>in</args>
+	</stored>
+
+
+    <!-- XMLTYPE型 -->
+    <stored>
+		<id>FIND_TEST_XMLTYPE</id>
+		<type>procedure</type>
+		<name>SELECT_PKG.FIND_TEST_XMLTYPE</name>
+		<args>out</args>
+		<args>in</args>
+		<args>in</args>
+		<result>OracleTestXmltype</result>
+	</stored>
+    <stored>
+		<id>INSERT_TEST_XMLTYPE</id>
+		<type>procedure</type>
+		<name>INSERT_PKG.INSERT_TEST_XMLTYPE</name>
+		<args>in</args>
+	</stored>
+    <stored>
+		<id>UPDATE_TEST_XMLTYPE</id>
+		<type>procedure</type>
+		<name>UPDATE_PKG.UPDATE_TEST_XMLTYPE</name>
+		<args>in</args>
+		<args>in</args>
+	</stored>
+    <stored>
+		<id>DELETE_TEST_XMLTYPE</id>
+		<type>procedure</type>
+		<name>DELETE_PKG.DELETE_TEST_XMLTYPE</name>
+		<args>in</args>
+	</stored>
+
+<!-- 
+
+	<stored>
+		<id>TEST_FIND_FUNC</id>
+		<type>function</type>
+		<name>SELECT_PKG.FIND_TEST_TABLE_FUNC</name>
+		<args>in</args>
+		<result>OracleTestTable</result>
+	</stored>
+
+	<stored>
+		<id>TEST_INSERT_DATETIME</id>
+		<type>procedure</type>
+		<name>INSERT_PKG.INSERT_TEST_DATETIME</name>
+		<args>in</args>
+		<args>in</args>
+	</stored>
+
+	<stored>
+		<id>TEST_INSERT_VARRAY</id>
+		<type>procedure</type>
+		<name>INSERT_PKG.INSERT_TEST_TABLE</name>
+		<args>in</args>
+	</stored>
+
+	<stored>
+		<id>TEST_INSERT_TABLE_TYPE</id>
+		<type>procedure</type>
+		<name>INSERT_PKG.INSERT_TEST_TABLE</name>
+		<args>in</args>
+	</stored>
+
+ -->
+</stored-config>

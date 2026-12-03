@@ -1,0 +1,278 @@
+/* ------------------------------------------------------------------------- */
+/* ページ全体スタイル                                                        */
+/* ------------------------------------------------------------------------- */
+
+body {
+  text-align: center;
+  background-color: white;  
+  margin: 0px;
+  padding: 0px;
+}
+img {
+  border: none;
+}
+h2 {
+  text-align: center;
+  padding  : 0.3em;
+  color    : #ffffff;
+  background: #3ca880;
+}
+h3 {
+  color    : #000000;
+  background: #ffffff;
+}
+em {
+  color: #dc143c;
+  font-size: 15px;
+  font-style: normal;
+}
+object {
+  display: none;
+}
+.bold {
+  font-weight: bold;
+}
+.button {
+  width: 150px;
+}
+.hidden{
+  display: none;	
+}
+
+/* ------------------------------------------------------------------------- */
+/* アンカースタイル                                                          */
+/* ------------------------------------------------------------------------- */
+
+a {
+  color: blue;
+  text-decoration: none;
+}
+a:hover {
+  color: blue;
+  text-decoration: underline;
+}
+a:link {
+  color: blue;
+}
+a:visited {
+  color: blue;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 汎用スタイル                                                              */
+/* ------------------------------------------------------------------------- */
+
+.left {
+  text-align: left;
+}
+.right {
+  text-align: right;
+}
+.center {
+  text-align: center;
+}
+table.left {
+  margin-left: auto;
+}
+table.right {
+  margin-right: auto;
+}
+table.center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ------------------------------------------------------------------------- */
+/* ページレイアウトスタイル                                                  */
+/* ------------------------------------------------------------------------- */
+
+table.layout {
+  width: 100%;
+  height: 100%; 
+  background-color: #ffffff; 
+}
+
+table.layout td{
+  empty-cells: show;
+}
+
+table.layout div.navigation {
+  text-align: left;
+}
+
+table.layout div.contents {
+  text-align: center;
+}
+
+
+/* ------------------------------------------------------------------------- */
+/* メッセージ表示スタイル                                                    */
+/* ------------------------------------------------------------------------- */
+
+span.message {
+  color: red;
+  display: block;
+  font-weight: bold;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+span.message.info {
+  color: blue;
+}
+
+span.warn {
+  color: blue;
+  display: block;
+  font-weight: bold;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+span.require {
+  color: red;
+}
+
+/* ------------------------------------------------------------------------- */
+/* スクロールテーブルスタイル                                                */
+/* ------------------------------------------------------------------------- */
+
+table.statistics {
+  text-align: left;
+  margin-right: auto;
+}
+
+table.scrollable {
+  text-align: center;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+table.scroller {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ------------------------------------------------------------------------- */
+/* リストテーブルスタイル                                                    */
+/* ------------------------------------------------------------------------- */
+
+table.list {
+  text-align: center;
+  margin-right: auto;
+  margin-left: auto;
+  background-color: #ffffff;
+  border-collapse: collapse;
+  border-spacing: 0px; 
+}
+table.list thead th {
+  font-weight: normal;
+  white-space: nowrap;
+  background-color: #d3ffd3;
+  empty-cells: hide;
+  color : #000000;
+  border: 1px solid #009900;
+}
+table.list tbody td {
+  border-collapse: collapse;
+  border-spacing: 0px;
+  empty-cells: hide;
+  border: 1px solid #009900;
+}
+table.list td table td {
+  border: none;
+}
+
+/* ------------------------------------------------------------------------- */
+/* テーブル拡張スタイル                                                      */
+/* ------------------------------------------------------------------------- */
+
+table.list tr.oddRow {
+  background-color: #efefff ! important;
+}
+table.list tr.evenRow {
+  background-color: #fafaff ! important;
+}
+
+table.list span.linethrough{
+  text-decoration: line-through;
+}
+table.list td.button {
+  width: 20px;
+  text-align: center;
+}
+table.list td.datetime {
+  width: 150px;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 条件テーブルスタイル                                                      */
+/* ------------------------------------------------------------------------- */
+table.condition {
+  text-align: center;
+  margin-right: auto;
+  margin-left: auto;
+  background-color: #ffffff;
+  border-collapse: collapse;
+  border-spacing: 0px;
+}
+table.condition td.label {
+  font-weight: normal;
+  white-space: nowrap;
+  background-color: #e0ffe0;
+  empty-cells: hide;
+  border: 1px solid #009900;
+}
+table.condition td {
+  text-align: left;
+  empty-cells: hide;
+  border: 1px solid #009900;
+}
+table.condition td table td {
+  border: none;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 表示テーブルスタイル                                                      */
+/* ------------------------------------------------------------------------- */
+table.update {
+  text-align: center;
+  background-color: #ffffff;
+  border-collapse: collapse;
+  border-spacing: 0px;
+}
+table.update td.label {
+  font-weight: normal;
+  white-space: nowrap;
+  background-color: #e0ffe0;
+  empty-cells: hide;
+  border: 1px solid #009900;
+}
+table.update td {
+  text-align: left;
+  empty-cells: hide;
+  border: 1px solid #009900;
+}
+table.update td table td {
+  border: none;
+}
+table.update td table td.label {
+  border: none;
+  text-align: left;
+  background-color: #e0ffe0;
+  border: 1px solid #009900;
+}
+
+/* ------------------------------------------------------------------------- */
+/* IMEスタイル                                                               */
+/* ------------------------------------------------------------------------- */
+/*** テキストフィールドでIMEの使用を禁止にする ***/
+input.disabledIme { ime-mode: disabled; }
+
+/*** テキストフィールドでフォーカス移動時にIMEをオンにする ***/
+input.activeIme { ime-mode: active; }
+
+/*** テキストフィールドでフォーカス移動時にIMEをオフにする ***/
+input.inactiveIme { ime-mode: inactive; }

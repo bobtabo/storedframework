@@ -1,0 +1,12 @@
+<jxb:bindings version="1.0"
+               xmlns:jxb="http://java.sun.com/xml/ns/jaxb"
+               xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <jxb:bindings schemaLocation="../xsd/stored.xsd"  node="/xsd:schema">
+
+    <jxb:bindings node="//xsd:element[@name='stored-config']">
+      <jxb:class name="StoredConfig"/>
+    </jxb:bindings>
+
+  </jxb:bindings> 
+
+</jxb:bindings>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: maven.xml 14 2007-10-31 06:42:50Z nagashiba $ -->
+<project>
+
+  <!--==================================================================-->
+  <!-- Cleaning all project artifacts                                   -->
+  <!--==================================================================-->
+  <goal name="project:clean" prereqs="multiproject:clean"/>
+
+  <!--==================================================================-->
+  <!-- Install all project artifacts                                    -->
+  <!--==================================================================-->
+  <goal name="project:install" prereqs="multiproject:install"/>
+
+  <!--==================================================================-->
+  <!-- Site all project artifacts                                    -->
+  <!--==================================================================-->
+  <goal name="project:site" prereqs="multiproject:site"/>
+
+</project>

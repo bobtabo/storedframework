@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project default="war"
+  xmlns:j="jelly:core"
+  xmlns:m="jelly:maven"
+  xmlns:ant="jelly:ant"
+  xmlns:util="jelly:util"
+  xmlns:artifact="artifact">
+  
+  <!--==================================================================-->
+  <!-- Initializations                                                  -->
+  <!--==================================================================-->
+  <preGoal name="war:install">
+    <delete dir="${tomcat.webapps}/${tomcat.webapps.context}" />
+    <copy toDir="${tomcat.webapps}">
+      <fileset dir="${maven.war.build.dir}" includes="*.war" />
+    </copy>
+  </preGoal>
+
+</project>

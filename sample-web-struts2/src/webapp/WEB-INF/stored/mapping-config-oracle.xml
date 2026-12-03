@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- $Id: mapping-config-oracle.xml 418 2009-01-23 06:55:25Z nagashiba $ -->
+
+<mapping-config>
+	
+	<stored-mapping name="TestMap"
+	  type="java.util.Map"
+	  handler="org.stored.sql.handler.MapHandler">
+		<property-mapping property="id" column="ID" />
+		<property-mapping property="hoge1" column="HOGE1" />
+		<property-mapping property="hoge2" column="HOGE2" />
+		<property-mapping property="hoge3" column="HOGE3" />
+		<property-mapping property="createDate" column="CREATE_DATE" />
+		<property-mapping property="updateDate" column="UPDATE_DATE" />
+	</stored-mapping>
+ 
+	<stored-mapping name="TestLobMap"
+	  type="org.stored.sample.entity.TestLob"
+	  handler="org.stored.sql.handler.MapHandler">
+		<property-mapping property="id" column="ID" />
+		<property-mapping property="hogeFileName" column="HOGE_FILE_NAME" />
+		<property-mapping property="hogeBlob" column="HOGE_BLOB" />
+		<property-mapping property="hogeClob" column="HOGE_CLOB" />
+		<property-mapping property="createDate" column="CREATE_DATE" />
+		<property-mapping property="updateDate" column="UPDATE_DATE" />
+	</stored-mapping>
+ 
+	<stored-mapping name="OracleTestTable"
+	  type="org.stored.sample.entity.TestTable"
+	  handler="org.stored.sql.handler.OracleBeanHandler">
+		<property-mapping property="id" column="ID" />
+		<property-mapping property="hoge1" column="HOGE1" />
+		<property-mapping property="hoge2" column="HOGE2" />
+		<property-mapping property="hoge3" column="HOGE3" />
+		<property-mapping property="createDate" column="CREATE_DATE" />
+		<property-mapping property="updateDate" column="UPDATE_DATE" />
+	</stored-mapping>
+ 
+	<stored-mapping name="OracleTestLob"
+	  type="org.stored.sample.entity.TestLob"
+	  handler="org.stored.sql.handler.OracleBeanHandler">
+		<property-mapping property="id" column="ID" />
+		<property-mapping property="hogeFileName" column="HOGE_FILE_NAME" />
+		<property-mapping property="hogeBlob" column="HOGE_BLOB" />
+		<property-mapping property="hogeClob" column="HOGE_CLOB" />
+		<property-mapping property="createDate" column="CREATE_DATE" />
+		<property-mapping property="updateDate" column="UPDATE_DATE" />
+	</stored-mapping>
+ 
+    <!-- FLOAT型 -->
+	<stored-mapping name="OracleTestFloat"
+	  type="org.stored.sample.entity.TestFloat"
+	  handler="org.stored.sql.handler.OracleBeanHandler">
+		<property-mapping property="id" column="ID" />
+		<property-mapping property="hoge" column="HOGE" />
+		<property-mapping property="createDate" column="CREATE_DATE" />
+		<property-mapping property="updateDate" column="UPDATE_DATE" />
+	</stored-mapping>
+
+    <!-- MLSLABEL型 -->
+	<stored-mapping name="OracleTestMlslabel"
+	  type="org.stored.sample.entity.TestMlslabel"
+	  handler="org.stored.sql.handler.OracleBeanHandler">
+		<property-mapping property="id" column="ID" />
+		<property-mapping property="hoge" column="HOGE" />
+		<property-mapping property="createDate" column="CREATE_DATE" />
+		<property-mapping property="updateDate" column="UPDATE_DATE" />
+	</stored-mapping>
+
+    <!-- RAW型 -->
+	<stored-mapping name="OracleTestRaw"
+	  type="org.stored.sample.entity.TestRaw"
+	  handler="org.stored.sql.handler.OracleBeanHandler">
+		<property-mapping property="id" column="ID" />
+		<property-mapping property="hoge" column="HOGE" />
+		<property-mapping property="createDate" column="CREATE_DATE" />
+		<property-mapping property="updateDate" column="UPDATE_DATE" />
+	</stored-mapping>
+ 
+    <!-- NCHAR型 -->
+	<stored-mapping name="OracleTestNchar"
+	  type="org.stored.sample.entity.TestNchar"
+	  handler="org.stored.sql.handler.OracleBeanHandler">
+		<property-mapping property="id" column="ID" />
+		<property-mapping property="hoge" column="HOGE" />
+		<property-mapping property="createDate" column="CREATE_DATE" />
+		<property-mapping property="updateDate" column="UPDATE_DATE" />
+	</stored-mapping>
+ 
+    <!-- NVARCHAR2型 -->
+	<stored-mapping name="OracleTestNvarchar2"
+	  type="org.stored.sample.entity.TestNvarchar2"
+	  handler="org.stored.sql.handler.OracleBeanHandler">
+		<property-mapping property="id" column="ID" />
+		<property-mapping property="hoge" column="HOGE" />
+		<property-mapping property="createDate" column="CREATE_DATE" />
+		<property-mapping property="updateDate" column="UPDATE_DATE" />
+	</stored-mapping>
+
+    <!-- LONG型 -->
+	<stored-mapping name="OracleTestLong"
+	  type="org.stored.sample.entity.TestLong"
+	  handler="org.stored.sql.handler.OracleBeanHandler">
+		<property-mapping property="id" column="ID" />
+		<property-mapping property="hoge" column="HOGE" />
+		<property-mapping property="createDate" column="CREATE_DATE" />
+		<property-mapping property="updateDate" column="UPDATE_DATE" />
+	</stored-mapping>
+
+    <!-- ROWID型 -->
+	<stored-mapping name="OracleTestRowid"
+	  type="org.stored.sample.entity.TestRowid"
+	  handler="org.stored.sql.handler.OracleBeanHandler">
+		<property-mapping property="id" column="ID" />
+		<property-mapping property="hoge" column="HOGE" />
+		<property-mapping property="createDate" column="CREATE_DATE" />
+		<property-mapping property="updateDate" column="UPDATE_DATE" />
+	</stored-mapping>
+
+    <!-- BFILE型 -->
+	<stored-mapping name="OracleTestBfile"
+	  type="org.stored.sample.entity.TestBfile"
+	  handler="org.stored.sql.handler.OracleBeanHandler">
+		<property-mapping property="id" column="ID" />
+		<property-mapping property="hoge" column="HOGE" />
+		<property-mapping property="createDate" column="CREATE_DATE" />
+		<property-mapping property="updateDate" column="UPDATE_DATE" />
+	</stored-mapping>
+
+    <!-- BINARY_FLOAT型 -->
+	<stored-mapping name="OracleTestBinaryFloat"
+	  type="org.stored.sample.entity.TestBinaryFloat"
+	  handler="org.stored.sql.handler.OracleBeanHandler">
+		<property-mapping property="id" column="ID" />
+		<property-mapping property="hoge" column="HOGE" />
+		<property-mapping property="createDate" column="CREATE_DATE" />
+		<property-mapping property="updateDate" column="UPDATE_DATE" />
+	</stored-mapping>
+
+    <!-- BINARY_DOUBLE型 -->
+	<stored-mapping name="OracleTestBinaryDouble"
+	  type="org.stored.sample.entity.TestBinaryDouble"
+	  handler="org.stored.sql.handler.OracleBeanHandler">
+		<property-mapping property="id" column="ID" />
+		<property-mapping property="hoge" column="HOGE" />
+		<property-mapping property="createDate" column="CREATE_DATE" />
+		<property-mapping property="updateDate" column="UPDATE_DATE" />
+	</stored-mapping>
+
+    <!-- XMLTYPE型 -->
+	<stored-mapping name="OracleTestXmltype"
+	  type="org.stored.sample.entity.TestXmltype"
+	  handler="org.stored.sql.handler.OracleBeanHandler">
+		<property-mapping property="id" column="ID" />
+		<property-mapping property="hoge" column="HOGE" />
+		<property-mapping property="createDate" column="CREATE_DATE" />
+		<property-mapping property="updateDate" column="UPDATE_DATE" />
+	</stored-mapping>
+
+</mapping-config>

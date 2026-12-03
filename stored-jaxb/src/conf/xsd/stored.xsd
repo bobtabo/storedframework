@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+            xmlns:jxb="http://java.sun.com/xml/ns/jaxb"
+            jxb:version="1.0">
+
+<xsd:element name="stored-config" type="StoredTypes"/> 
+		
+  <xsd:complexType name="StoredTypes">
+    <xsd:sequence>
+      <xsd:element name="stored" type="StoredType" minOccurs="1" maxOccurs="unbounded"/>
+    </xsd:sequence>
+    <xsd:attribute name="driver" type="xsd:string" use="optional" />
+    <xsd:attribute name="url" type="xsd:string" use="optional" />
+    <xsd:attribute name="user" type="xsd:string" use="optional" />
+    <xsd:attribute name="password" type="xsd:string" use="optional" />
+    <xsd:attribute name="jndi" type="xsd:string" use="optional" />
+    <xsd:attribute name="handler" type="xsd:string" use="required" />
+  </xsd:complexType>
+  
+  <xsd:complexType name="StoredType">
+    <xsd:sequence>
+      <xsd:element name="id" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+	  <xsd:element name="type" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+      <xsd:element name="name" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+	  <xsd:element name="args" type="xsd:string" minOccurs="0" maxOccurs="unbounded"/>
+	  <xsd:element name="result" type="xsd:string" minOccurs="0" maxOccurs="1"/>
+    </xsd:sequence>
+  </xsd:complexType>
+  
+</xsd:schema>

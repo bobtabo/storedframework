@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project default="jar"
+  xmlns:j="jelly:core"
+  xmlns:m="jelly:maven"
+  xmlns:util="jelly:util"
+  xmlns:artifact="artifact">
+
+  <!--==================================================================-->
+  <!-- Overrides goals                                                  -->
+  <!--==================================================================-->
+  <preGoal name="java:compile">
+    <attainGoal name="jaxb:generate"/>
+  </preGoal>
+   <preGoal name="jaxb:generate">
+	  <attainGoal name="jaxb:prepare-filesystem"/>
+  </preGoal>
+
+ 
+  <!--==================================================================-->
+  <!-- Generate additional XDoclet resources                            -->
+  <!--==================================================================-->
+  <util:available file="${project.container.conf}/project.properties">
+	    <util:properties file="${project.container.conf}/project.properties"/>
+  </util:available>
+
+  <!--==================================================================-->
+  <!-- Generate required XDoclet                                        -->
+  <!--==================================================================-->
+   <goal name="jaxb:prepare-filesystem" description="The JAXB prepare generated types">
+   	<mkdir dir="${maven.jaxb.build.src.dir}"/>
+   	<javac destdir="${maven.build.dest}" 
+   	       debug="on" 
+   	       srcdir="${maven.src.dir}/java" 
+   	       encoding="${maven.compile.encoding}">
+      <classpath refid="maven.dependency.classpath" />
+   	</javac>
+   </goal>		
+   <goal name="jaxb:generate" description="The JAXB generated types">   	
+   	<path id="maven.jaxb.converter.path" location="${maven.build.dest}"/>  
+    <taskdef name="xjc" 
+    	classname="com.sun.tools.xjc.XJCTask" 
+    	classpathref="maven.dependency.classpath"
+   	    extension="true"/>
+	 <xjc target="${maven.jaxb.build.src.dir}" 
+	 	package="${maven.jaxb.package}"
+	 	arg="schema">	 	
+	 	<classpath refid="maven.jaxb.converter.path" />
+      <schema dir="${maven.jaxb.src.dir}"/>
+      <binding dir="${maven.jaxb.binding.dir}" includes="*.xjb"/>	
+    </xjc>   	
+    <path id="jaxb.java.compile.src.set" location="${maven.jaxb.build.src.dir}"/>
+    <m:addPath id="maven.compile.src.set" refid="jaxb.java.compile.src.set"/>
+  </goal> 
+  
+
+</project>

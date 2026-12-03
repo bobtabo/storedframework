@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!DOCTYPE struts PUBLIC
+    "-//Apache Software Foundation//DTD Struts Configuration 2.0//EN"
+    "http://struts.apache.org/dtds/struts-2.0.dtd">
+
+<struts>
+    
+	<package name="stored-default" extends="tiles-default" namespace="/">
+
+		<interceptors>
+            <interceptor name="autowiring"
+                class="com.opensymphony.xwork2.spring.interceptor.ActionAutowiringInterceptor" />
+            <interceptor name="annotationWorkflow"
+                class="com.opensymphony.xwork2.interceptor.annotations.AnnotationWorkflowInterceptor" />
+            <interceptor name="timeout"
+                class="org.stored.sample.web.struts2.interceptor.SessionManagementInterceptor" />
+		
+            <interceptor-stack name="sampleStack">
+                <interceptor-ref name="exception"/>
+                <interceptor-ref name="autowiring" />
+                <interceptor-ref name="alias"/>
+                <interceptor-ref name="servletConfig"/>
+                <interceptor-ref name="timeout" />
+                <interceptor-ref name="prepare"/>
+                <interceptor-ref name="i18n"/>
+                <interceptor-ref name="chain"/>
+                <interceptor-ref name="debugging"/>
+                <interceptor-ref name="profiling"/>
+                <interceptor-ref name="scopedModelDriven"/>
+                <interceptor-ref name="modelDriven"/>
+                <interceptor-ref name="fileUpload"/>
+                <interceptor-ref name="checkbox"/>
+                <interceptor-ref name="staticParams"/>
+                <interceptor-ref name="params">
+                  <param name="excludeParams">dojo\..*</param>
+                </interceptor-ref>
+
+                <interceptor-ref name="annotationWorkflow" />
+                <!-- <interceptor-ref name="conversionError"/> -->
+                <!--　<interceptor-ref name="token" /> -->
+                <!--　<interceptor-ref name="tokenSession" /> -->
+                
+                <interceptor-ref name="validation">
+					<param name="validateAnnotatedMethodOnly">true</param>
+                    <param name="excludeMethods">input,back,cancel,browse</param>
+                </interceptor-ref>
+                <interceptor-ref name="workflow">
+                    <param name="excludeMethods">input,back,cancel,browse</param>
+                </interceptor-ref>
+            </interceptor-stack>
+            
+            <!-- token チェック付スタック -->
+            <interceptor-stack name="sampleTokenStack">
+                <interceptor-ref name="sampleStack"/>
+                <interceptor-ref name="token">
+                    <param name="includeMethods">save,update</param>
+                </interceptor-ref>
+            </interceptor-stack>
+
+		</interceptors>
+
+		<default-interceptor-ref name="sampleStack" />
+            
+    	<global-results>
+    	    <result name="success" type="dispatcher" />
+        	<result name="timeoutError">/jsp/common/error.jsp</result>
+        	<result name="systemError">/jsp/common/error.jsp</result>
+    	</global-results>
+
+    	<global-exception-mappings>
+            <exception-mapping result="systemError"
+                exception="java.lang.Throwable" />
+            <exception-mapping result="timeoutError"
+                exception="org.stored.sample.exception.TimeoutException" />
+    	</global-exception-mappings>
+
+	</package>
+
+    <package name="stored-default-token" extends="stored-default">
+        <default-interceptor-ref name="sampleTokenStack" />
+    </package>
+
+</struts>

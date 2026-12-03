@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: project.xml 180 2008-04-13 15:29:35Z nagashiba $ -->
+<project>
+    <pomVersion>3</pomVersion>
+    <artifactId>project</artifactId>
+    <groupId>storedframework</groupId>
+    <id>project</id>
+    <name>Stored Framework Project</name>
+    <currentVersion>1.0.0</currentVersion>
+    <organization />
+    <inceptionYear>2005</inceptionYear>
+    <package>storedframework</package>
+    <reports>
+        <report>maven-javadoc-plugin</report>
+        <report>maven-multiproject-plugin</report>
+    </reports>
+    <build>
+        <sourceDirectory>${basedir}/src/java</sourceDirectory>
+        <unitTestSourceDirectory>${basedir}/src/test</unitTestSourceDirectory>
+        <!-- Unit test cases -->
+        <unitTest>
+            <resources>
+                <resource>
+                    <directory>${basedir}/src/test</directory>
+                    <includes>
+                        <include>**/*</include>
+                    </includes>
+                    <excludes>
+                        <exclude>**/*.java</exclude>
+                        <exclude>**/package.html</exclude>
+                    </excludes>
+                    <filtering>false</filtering>
+                </resource>
+            </resources>
+            <includes>
+                <include>**/*Test.java</include>
+            </includes>
+        </unitTest>
+        <resources>
+            <resource>
+                <directory>${basedir}/src/java</directory>
+                <includes>
+                    <include>**/*</include>
+                </includes>
+                <excludes>
+                    <exclude>**/*.java</exclude>
+                </excludes>
+                <filtering>false</filtering>
+            </resource>
+            <resource>
+                <directory>${basedir}/src/conf</directory>
+                <includes>
+                    <include>**/*</include>
+                </includes>
+                <excludes>
+                    <exclude>**/*.sql</exclude>
+                </excludes>
+                <filtering>false</filtering>
+            </resource>
+        </resources>
+    </build>
+    <developers>
+        <developer>
+            <name>Satoshi Nagashiba</name>
+            <id>1</id>
+            <email>sato-vista@tbb.t-com.ne.jp</email>
+        </developer>
+    </developers>
+</project>
+

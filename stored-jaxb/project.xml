@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+    <extend>../project/project.xml</extend>
+    <pomVersion>3</pomVersion>
+    <artifactId>stored-jaxb</artifactId>
+    <groupId>storedframework</groupId>
+    <id>stored-jaxb</id>
+    <name>Stored Framework JAXB</name>
+    <package>org.stored.jaxb</package>
+    <currentVersion>1.0.0</currentVersion>
+    <build>
+        <resources>
+            <resource>
+                <directory>${maven.jaxb.build.src.dir}</directory>
+                <includes>
+                    <include>**/*</include>
+                </includes>
+                <excludes>
+                    <exclude>**/*.java</exclude>
+                </excludes>
+                <filtering>false</filtering>
+            </resource>
+        </resources>
+    </build>
+    <developers>
+        <developer>
+            <name>Satoshi Nagashiba</name>
+            <id>1</id>
+            <email>sato-vista@tbb.t-com.ne.jp</email>
+        </developer>
+    </developers>
+    <dependencies>
+        <!-- Jwsdp dependencies -->
+        <dependency>
+            <groupId>jwsdp-shared</groupId>
+            <artifactId>jax-qname</artifactId>
+            <version>1.5</version>
+            <type>jar</type>
+        </dependency>
+        <dependency>
+            <groupId>jwsdp-shared</groupId>
+            <artifactId>namespace</artifactId>
+            <version>1.5</version>
+            <type>jar</type>
+        </dependency>
+        <dependency>
+            <groupId>jwsdp-shared</groupId>
+            <artifactId>relaxngDatatype</artifactId>
+            <version>1.5</version>
+            <type>jar</type>
+        </dependency>
+        <dependency>
+            <groupId>jwsdp-shared</groupId>
+            <artifactId>xsdlib</artifactId>
+            <version>1.5</version>
+            <type>jar</type>
+        </dependency>
+        <!-- JAXB dependencies -->
+        <dependency>
+            <groupId>jaxb</groupId>
+            <artifactId>jaxb-libs</artifactId>
+            <version>1.0</version>
+            <type>jar</type>
+        </dependency>
+        <dependency>
+            <groupId>jaxb</groupId>
+            <artifactId>jaxb-ri</artifactId>
+            <version>1.0</version>
+            <type>jar</type>
+        </dependency>
+        <dependency>
+            <groupId>jaxb</groupId>
+            <artifactId>jaxb-api</artifactId>
+            <version>1.0</version>
+            <type>jar</type>
+        </dependency>
+        <dependency>
+            <groupId>jaxb</groupId>
+            <artifactId>jaxb-xjc</artifactId>
+            <version>1.0</version>
+            <type>jar</type>
+        </dependency>
+    </dependencies>
+</project>
+

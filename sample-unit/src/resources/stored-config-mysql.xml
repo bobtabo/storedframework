@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- $Id: stored-config-mysql.xml 281 2008-06-16 15:44:54Z nagashiba $ -->
+
+<!--
+	<stored>
+		<id>任意のID</id>
+		<type>procedure/function/org.stored.sql.Storedインターフェースを実装したクラスの名前</type>
+		<name>ストアド名</name>
+		<args>in/out/inout</args>
+		<result>戻り値やOUTパラメータをバインドするマッピングクラス名（省略可）</result>
+	</stored>
+-->
+
+<!-- MySQL -->
+<stored-config handler="org.stored.sql.handler.MySQLHandler">
+
+	<stored>
+		<id>FIND_TEST_CUSTOM</id>
+		<type>org.stored.sample.CustomStored</type>
+		<name>test_find_proc</name>
+		<args>out</args>
+		<args>in</args>
+		<result>TestTable</result>
+	</stored>
+
+	<stored>
+		<id>FIND_TEST_ARRAY</id>
+		<type>procedure</type>
+		<name>test_find_proc</name>
+		<args>out</args>
+		<args>in</args>
+		<result>TestTable</result>
+	</stored>
+
+	<stored>
+		<id>FIND_TEST_VARCHAR</id>
+		<type>procedure</type>
+		<name>test_find_proc</name>
+		<args>out</args>
+		<args>in</args>
+		<args>in</args>
+		<args>in</args>
+		<result>TestTable</result>
+	</stored>
+
+	<stored>
+		<id>INSERT_TEST_TABLE</id>
+		<type>procedure</type>
+		<name>test_insert_proc</name>
+		<args>in</args>
+	</stored>
+
+	<stored>
+		<id>UPDATE_TEST_TABLE</id>
+		<type>procedure</type>
+		<name>test_update_proc</name>
+		<args>in</args>
+	</stored>
+	
+	<stored>
+		<id>DELETE_TEST_TABLE</id>
+		<type>procedure</type>
+		<name>test_delete_proc</name>
+		<args>in</args>
+	</stored>
+
+	<stored>
+		<id>FIND_TEST_LOB</id>
+		<type>procedure</type>
+		<name>test_find_lob</name>
+		<args>out</args>
+		<args>in</args>
+		<args>in</args>
+		<result>TestLob</result>
+	</stored>
+	
+	<stored>
+		<id>INSERT_TEST_LOB</id>
+		<type>procedure</type>
+		<name>test_insert_lob</name>
+		<args>in</args>
+		<args>in</args>
+		<args>in</args>
+	</stored>
+	
+	<stored>
+		<id>UPDATE_TEST_LOB</id>
+		<type>procedure</type>
+		<name>test_update_lob</name>
+		<args>in</args>
+		<args>in</args>
+		<args>in</args>
+		<args>in</args>
+	</stored>
+
+	<stored>
+		<id>UPDATE_TEST_CLOB</id>
+		<type>procedure</type>
+		<name>test_update_clob</name>
+		<args>in</args>
+		<args>in</args>
+	</stored>
+
+	<stored>
+		<id>DELETE_TEST_LOB</id>
+		<type>procedure</type>
+		<name>test_delete_lob</name>
+		<args>in</args>
+	</stored>
+
+<!-- 
+
+	<stored>
+		<id>TEST_FIND_FUNC</id>
+		<type>function</type>
+		<name>test_find_func</name>
+		<args>in</args>
+		<result>TestTable</result>
+	</stored>
+
+	<stored>
+		<id>TEST_INSERT_VARRAY</id>
+		<type>procedure</type>
+		<name>test_insert_varray</name>
+		<args>in</args>
+	</stored>
+
+	<stored>
+		<id>TEST_INSERT_TABLE_TYPE</id>
+		<type>procedure</type>
+		<name>test_insert_table_type</name>
+		<args>in</args>
+	</stored>
+	
+	<stored>
+		<id>TEST_INSERT_DATETIME</id>
+		<type>procedure</type>
+		<name>test_insert_datetime</name>
+		<args>in</args>
+		<args>in</args>
+	</stored>
+
+ -->
+</stored-config>

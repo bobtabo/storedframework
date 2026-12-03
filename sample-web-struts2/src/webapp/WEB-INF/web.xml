@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<web-app  xmlns="http://java.sun.com/xml/ns/j2ee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://java.sun.com/xml/ns/j2ee http://java.sun.com/xml/ns/j2ee/web-app_2_4.xsd" version="2.4">
+ 	<context-param>
+		<param-name>contextConfigLocation</param-name>
+		<param-value>/WEB-INF/applicationContext.xml</param-value>
+	</context-param>
+
+    <context-param>
+        <param-name>tilesDefinitions</param-name>
+        <param-value>/WEB-INF/tiles.xml</param-value>
+    </context-param>
+
+    <context-param>
+        <param-name>org.apache.tiles.impl.BasicTilesContainer.DEFINITIONS_CONFIG</param-name>
+        <param-value>/WEB-INF/tiles.xml</param-value>
+    </context-param>
+
+      <filter>
+        <filter-name>CharacterEncodingFilter</filter-name>
+        <filter-class>org.stored.sample.web.filter.CharacterEncodingFilter</filter-class>
+        <init-param>
+            <param-name>encoding</param-name>
+            <param-value>UTF-8</param-value>
+        </init-param>
+    </filter>
+
+    <filter>
+        <filter-name>struts-cleanup</filter-name>
+        <filter-class>org.apache.struts2.dispatcher.ActionContextCleanUp</filter-class>
+    </filter>
+
+	<filter id="dispatcher"> 
+		<filter-name>struts2</filter-name> 
+		<filter-class>org.apache.struts2.dispatcher.FilterDispatcher</filter-class>
+		<init-param>
+			<param-name>actionPackages</param-name>
+			<param-value>
+				 org.stored.sample.web.action
+				,org.stored.sample.web.action.common
+				,org.stored.sample.web.action.lob
+				,org.stored.sample.web.action.other
+				,org.stored.sample.web.action.sample
+			</param-value>
+		</init-param>
+	</filter>
+
+      <filter-mapping>
+        <filter-name>struts-cleanup</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <filter-mapping>
+        <filter-name>struts2</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+  <!--
+ 	<listener>
+ 	 	<listener-class>org.springframework.web.context.request.RequestContextListener</listener-class>
+ 	</listener>
+-->
+ 	<listener>
+ 	 	<listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
+ 	</listener>
+ 	<listener>
+ 	 	<listener-class>org.apache.struts2.tiles.StrutsTilesListener</listener-class>
+ 	</listener>
+ 	<listener>
+ 	 	<listener-class>org.stored.sample.web.listener.StartupServletContextListener</listener-class>
+ 	</listener>
+
+   <!--
+   To specify mime mappings, create a file named mime-mappings.xml, put it in your project's mergedir.
+   Organize mime-mappings.xml following this DTD slice:
+
+   <!ELEMENT mime-mapping (extension, mime-type)>
+   -->
+
+   	<welcome-file-list>
+		<welcome-file>index.jsp</welcome-file>
+	</welcome-file-list>
+
+      <jsp-config>
+        <taglib>
+            <taglib-uri>http://storedframework.sourceforge.jp/tags-sample</taglib-uri>
+            <taglib-location>/WEB-INF/tld/stored-sample.tld</taglib-location>
+        </taglib>
+    </jsp-config>
+
+  	<security-constraint>
+		<web-resource-collection>
+			<web-resource-name>Access Controlled Resources</web-resource-name>
+			<url-pattern>/*</url-pattern>
+			<http-method>GET</http-method>
+			<http-method>HEAD</http-method>
+			<http-method>POST</http-method>
+		</web-resource-collection>  
+	</security-constraint>
+
+</web-app>

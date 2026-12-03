@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- $Id: mapping-config-postgresql.xml 281 2008-06-16 15:44:54Z nagashiba $ -->
+
+<mapping-config>
+	
+	<stored-mapping name="TestMap"
+	  type="java.util.Map"
+	  handler="org.stored.sql.handler.MapHandler">
+		<property-mapping property="id" column="ID" />
+		<property-mapping property="hoge1" column="HOGE1" />
+		<property-mapping property="hoge2" column="HOGE2" />
+		<property-mapping property="hoge3" column="HOGE3" />
+		<property-mapping property="createDate" column="CREATE_DATE" />
+		<property-mapping property="updateDate" column="UPDATE_DATE" />
+	</stored-mapping>
+ 
+	<stored-mapping name="TestLobMap"
+	  type="org.stored.sample.entity.TestLob"
+	  handler="org.stored.sql.handler.MapHandler">
+		<property-mapping property="id" column="ID" />
+		<property-mapping property="hogeFileName" column="HOGE_FILE_NAME" />
+		<property-mapping property="hogeBlob" column="HOGE_BLOB" />
+		<property-mapping property="hogeClob" column="HOGE_CLOB" />
+		<property-mapping property="createDate" column="CREATE_DATE" />
+		<property-mapping property="updateDate" column="UPDATE_DATE" />
+	</stored-mapping>
+ 
+	<stored-mapping name="PostgreSQLTestTable"
+	  type="org.stored.sample.entity.TestTable"
+	  handler="org.stored.sql.handler.PostgreSQLBeanHandler">
+		<property-mapping property="id" column="ID" />
+		<property-mapping property="hoge1" column="HOGE1" />
+		<property-mapping property="hoge2" column="HOGE2" />
+		<property-mapping property="hoge3" column="HOGE3" />
+		<property-mapping property="createDate" column="CREATE_DATE" />
+		<property-mapping property="updateDate" column="UPDATE_DATE" />
+	</stored-mapping>
+ 
+	<stored-mapping name="PostgreSQLTestLob"
+	  type="org.stored.sample.entity.TestLob"
+	  handler="org.stored.sql.handler.PostgreSQLBeanHandler">
+		<property-mapping property="id" column="ID" />
+		<property-mapping property="hogeFileName" column="HOGE_FILE_NAME" />
+		<property-mapping property="hogeBlob" column="HOGE_BLOB" />
+		<property-mapping property="hogeClob" column="HOGE_CLOB" />
+		<property-mapping property="createDate" column="CREATE_DATE" />
+		<property-mapping property="updateDate" column="UPDATE_DATE" />
+	</stored-mapping>
+
+</mapping-config>

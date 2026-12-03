@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    - Application context definition for JPetStore's business layer.
+    - Contains bean references to the transaction manager and to the DAOs in
+    - dataAccessContext-local/jta.xml (see web.xml's "contextConfigLocation").
+-->
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:aop="http://www.springframework.org/schema/aop"
+    xmlns:tx="http://www.springframework.org/schema/tx"
+    xmlns:jee="http://www.springframework.org/schema/jee"
+    xmlns:context="http://www.springframework.org/schema/context"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans-2.0.xsd
+           http://www.springframework.org/schema/tx
+           http://www.springframework.org/schema/tx/spring-tx-2.0.xsd
+           http://www.springframework.org/schema/aop
+           http://www.springframework.org/schema/aop/spring-aop-2.0.xsd
+           http://www.springframework.org/schema/jee
+           http://www.springframework.org/schema/jee/spring-jee-2.0.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context-2.5.xsd">
+
+  <bean id="propertyConfigurer" class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+    <property name="locations">
+      <list>
+        <value>/WEB-INF/database.properties</value>
+      </list>
+    </property>
+  </bean>
+
+  <bean id="storedRunner" class="org.stored.spring.StoredRunnerFactoryBean">
+    <property name="configLcation"><value>/WEB-INF/stored/stored-config-${database.type}.xml</value></property>
+    <property name="mappingLcation"><value>/WEB-INF/stored/mapping-config-${database.type}.xml</value></property>
+  </bean>
+
+  <bean id="dataSource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+    <property name="driverClassName"><value>${database.connection.driver}</value></property>
+    <property name="url"><value>${database.connection.url}</value></property>
+    <property name="username"><value>${database.connection.username}</value></property>
+    <property name="password"><value>${database.connection.password}</value></property>
+  </bean> 
+
+  <bean id="transactionManager" class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
+    <property name="dataSource"><ref local="dataSource"/></property>        
+  </bean>   
+
+  <!-- Transaction Attributes -->
+  <bean id="transactionInterceptor" class="org.springframework.transaction.interceptor.TransactionInterceptor">
+    <property name="transactionManager">
+      <ref bean="transactionManager"/>
+    </property>
+    <property name="transactionAttributes">
+      <props>
+        <prop key="save*">PROPAGATION_REQUIRED,-java.lang.Exception</prop>
+        <prop key="update*">PROPAGATION_REQUIRED,-java.lang.Exception</prop>
+        <prop key="delete*">PROPAGATION_REQUIRED,-java.lang.Exception</prop>
+        <prop key="find*">PROPAGATION_REQUIRED,readOnly</prop>
+      </props>
+    </property>
+  </bean>
+<!--
+  <tx:advice id="txAdvice" transaction-manager="transactionManager">
+      <tx:attributes>
+          <tx:method name="save*" rollback-for="java.lang.Throwable" />
+          <tx:method name="update*" rollback-for="java.lang.Throwable" />
+          <tx:method name="delete*" rollback-for="java.lang.Throwable" />
+          <tx:method name="find*" read-only="true" />
+      </tx:attributes>
+  </tx:advice>
+  <aop:config>
+      <aop:advisor advice-ref="txAdvice"
+          pointcut="execution(* org.stored.sample.service.*Service.*(..))" />
+  </aop:config>
+-->
+  <!-- Trace intereptor -->
+  <bean id="traceInterceptor" class="org.stored.sample.service.interceptor.MethodTraceInterceptor" />
+
+  <!-- Exception intereptor -->
+  <bean id="exceptionInterceptor" class="org.stored.sample.service.interceptor.ExceptionInterceptor" />
+
+  <!-- Transaction ProxyCreator For Service Bean -->
+  <bean id="autoProxyCreator" class="org.springframework.aop.framework.autoproxy.BeanNameAutoProxyCreator">
+    <property name="interceptorNames">
+      <list>
+        <value>transactionInterceptor</value>
+        <value>traceInterceptor</value>
+        <value>exceptionInterceptor</value>
+      </list>
+    </property>
+    <property name="beanNames">
+      <value>*Service</value>
+    </property>
+  </bean>
+
+  <bean id="mlsLabelDao" class="org.stored.sample.dao.MlsLabelDaoImpl">
+    <property name="storedRunnerResource">
+      <ref bean="storedRunner"/>
+    </property>
+    <property name="dataSource">
+      <ref bean="dataSource"/>
+    </property>
+    <property name="detabeseType">
+      <value>${database.type}</value>
+    </property>
+  </bean>
+
+  <bean id="binaryDoubleDao" class="org.stored.sample.dao.BinaryDoubleDaoImpl">
+    <property name="storedRunnerResource">
+      <ref bean="storedRunner"/>
+    </property>
+    <property name="dataSource">
+      <ref bean="dataSource"/>
+    </property>
+    <property name="detabeseType">
+      <value>${database.type}</value>
+    </property>
+  </bean>
+
+  <bean id="rawDao" class="org.stored.sample.dao.RawDaoImpl">
+    <property name="storedRunnerResource">
+      <ref bean="storedRunner"/>
+    </property>
+    <property name="dataSource">
+      <ref bean="dataSource"/>
+    </property>
+    <property name="detabeseType">
+      <value>${database.type}</value>
+    </property>
+  </bean>
+
+  <bean id="longDao" class="org.stored.sample.dao.LongDaoImpl">
+    <property name="storedRunnerResource">
+      <ref bean="storedRunner"/>
+    </property>
+    <property name="dataSource">
+      <ref bean="dataSource"/>
+    </property>
+    <property name="detabeseType">
+      <value>${database.type}</value>
+    </property>
+  </bean>
+
+  <bean id="nvarchar2Dao" class="org.stored.sample.dao.Nvarchar2DaoImpl">
+    <property name="storedRunnerResource">
+      <ref bean="storedRunner"/>
+    </property>
+    <property name="dataSource">
+      <ref bean="dataSource"/>
+    </property>
+    <property name="detabeseType">
+      <value>${database.type}</value>
+    </property>
+  </bean>
+
+  <bean id="floatDao" class="org.stored.sample.dao.FloatDaoImpl">
+    <property name="storedRunnerResource">
+      <ref bean="storedRunner"/>
+    </property>
+    <property name="dataSource">
+      <ref bean="dataSource"/>
+    </property>
+    <property name="detabeseType">
+      <value>${database.type}</value>
+    </property>
+  </bean>
+
+  <bean id="xmlTypeDao" class="org.stored.sample.dao.XmlTypeDaoImpl">
+    <property name="storedRunnerResource">
+      <ref bean="storedRunner"/>
+    </property>
+    <property name="dataSource">
+      <ref bean="dataSource"/>
+    </property>
+    <property name="detabeseType">
+      <value>${database.type}</value>
+    </property>
+  </bean>
+
+  <bean id="dateTimeDao" class="org.stored.sample.dao.DateTimeDaoImpl">
+    <property name="storedRunnerResource">
+      <ref bean="storedRunner"/>
+    </property>
+    <property name="dataSource">
+      <ref bean="dataSource"/>
+    </property>
+    <property name="detabeseType">
+      <value>${database.type}</value>
+    </property>
+  </bean>
+
+  <bean id="ncharDao" class="org.stored.sample.dao.NcharDaoImpl">
+    <property name="storedRunnerResource">
+      <ref bean="storedRunner"/>
+    </property>
+    <property name="dataSource">
+      <ref bean="dataSource"/>
+    </property>
+    <property name="detabeseType">
+      <value>${database.type}</value>
+    </property>
+  </bean>
+
+  <bean id="binaryFloatDao" class="org.stored.sample.dao.BinaryFloatDaoImpl">
+    <property name="storedRunnerResource">
+      <ref bean="storedRunner"/>
+    </property>
+    <property name="dataSource">
+      <ref bean="dataSource"/>
+    </property>
+    <property name="detabeseType">
+      <value>${database.type}</value>
+    </property>
+  </bean>
+
+  <bean id="bfileDao" class="org.stored.sample.dao.BfileDaoImpl">
+    <property name="storedRunnerResource">
+      <ref bean="storedRunner"/>
+    </property>
+    <property name="dataSource">
+      <ref bean="dataSource"/>
+    </property>
+    <property name="detabeseType">
+      <value>${database.type}</value>
+    </property>
+  </bean>
+
+  <bean id="rowIdDao" class="org.stored.sample.dao.RowIdDaoImpl">
+    <property name="storedRunnerResource">
+      <ref bean="storedRunner"/>
+    </property>
+    <property name="dataSource">
+      <ref bean="dataSource"/>
+    </property>
+    <property name="detabeseType">
+      <value>${database.type}</value>
+    </property>
+  </bean>
+
+  <bean id="testLobDao" class="org.stored.sample.dao.TestLobDaoImpl">
+    <property name="storedRunnerResource">
+      <ref bean="storedRunner"/>
+    </property>
+    <property name="dataSource">
+      <ref bean="dataSource"/>
+    </property>
+    <property name="detabeseType">
+      <value>${database.type}</value>
+    </property>
+  </bean>
+
+  <bean id="testTableDao" class="org.stored.sample.dao.TestTableDaoImpl">
+    <property name="storedRunnerResource">
+      <ref bean="storedRunner"/>
+    </property>
+    <property name="dataSource">
+      <ref bean="dataSource"/>
+    </property>
+    <property name="detabeseType">
+      <value>${database.type}</value>
+    </property>
+  </bean>
+
+  <bean id="testTableService" class="org.stored.sample.service.TestTableServiceImpl">
+    <property name="testTableDao">
+      <ref bean="testTableDao"/>
+    </property>
+  </bean>
+
+  <bean id="testLobService" class="org.stored.sample.service.TestLobServiceImpl">
+    <property name="testLobDao">
+      <ref bean="testLobDao"/>
+    </property>
+  </bean>
+
+  <bean id="testOtherOracleService" class="org.stored.sample.service.TestOtherOracleServiceImpl">
+    <property name="bfileDao">
+      <ref bean="bfileDao"/>
+    </property>
+    <property name="binaryDoubleDao">
+      <ref bean="binaryDoubleDao"/>
+    </property>
+    <property name="binaryFloatDao">
+      <ref bean="binaryFloatDao"/>
+    </property>
+    <property name="dateTimeDao">
+      <ref bean="dateTimeDao"/>
+    </property>
+    <property name="floatDao">
+      <ref bean="floatDao"/>
+    </property>
+    <property name="longDao">
+      <ref bean="longDao"/>
+    </property>
+    <property name="mlsLabelDao">
+      <ref bean="mlsLabelDao"/>
+    </property>
+    <property name="ncharDao">
+      <ref bean="ncharDao"/>
+    </property>
+    <property name="nvarchar2Dao">
+      <ref bean="nvarchar2Dao"/>
+    </property>
+    <property name="rawDao">
+      <ref bean="rawDao"/>
+    </property>
+    <property name="rowIdDao">
+      <ref bean="rowIdDao"/>
+    </property>
+    <property name="xmlTypeDao">
+      <ref bean="xmlTypeDao"/>
+    </property>
+  </bean>
+<!--  
+  <context:annotation-config />
+  <context:component-scan
+      base-package="org.stored.sample.dao"
+      name-generator="org.springframework.beans.factory.support.DefaultBeanNameGenerator"/>
+  <context:component-scan
+      base-package="org.stored.sample.logic"
+      name-generator="org.springframework.beans.factory.support.DefaultBeanNameGenerator"/>
+-->
+</beans>

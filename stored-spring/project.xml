@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+    <extend>../project/project.xml</extend>
+    <pomVersion>3</pomVersion>
+    <artifactId>stored-spring</artifactId>
+    <groupId>storedframework</groupId>
+    <organization>
+        <name>stored-spring</name>
+    </organization>
+    <inceptionYear>2006</inceptionYear>
+    <id>stored-spring</id>
+    <name>Stored Framework Spring</name>
+    <package>org.stored</package>
+    <currentVersion>1.0.0</currentVersion>
+    <build>
+        <sourceDirectory>src/java</sourceDirectory>
+        <resources>
+            <resource>
+                <directory>${maven.src.dir}/java</directory>
+                <includes>
+                    <include>**/*</include>
+                </includes>
+                <excludes>
+                    <exclude>**/*.java</exclude>
+                    <exclude>**/package.html</exclude>
+                </excludes>
+                <filtering>false</filtering>
+            </resource>
+            <resource>
+                <directory>${maven.src.dir}/resources</directory>
+                <includes>
+                    <include>*.properties</include>
+                </includes>
+                <filtering>false</filtering>
+            </resource>
+        </resources>
+    </build>
+    <developers>
+        <developer>
+            <name>Satoshi Nagashiba</name>
+            <id>0</id>
+            <email>sato-vista@tbb.t-com.ne.jp</email>
+        </developer>
+    </developers>
+    <dependencies>
+        <!-- Project Dependencies -->
+        <dependency>
+            <groupId>storedframework</groupId>
+            <artifactId>stored-core</artifactId>
+            <version>1.0.0</version>
+            <type>jar</type>
+            <properties>
+                <eclipse.dependency>true</eclipse.dependency>
+                <jar.manifest.classpath>true</jar.manifest.classpath>
+                <war.bundle>${project.war.bundle}</war.bundle>
+            </properties>
+        </dependency>
+        <dependency>
+            <groupId>storedframework</groupId>
+            <artifactId>stored-jaxb</artifactId>
+            <version>1.0.0</version>
+            <type>jar</type>
+            <properties>
+                <jar.manifest.classpath>${manifest.jar.path}</jar.manifest.classpath>
+                <war.bundle>${project.war.bundle}</war.bundle>
+            </properties>
+        </dependency>
+        <!-- SpringFramework Dependencies -->
+        <dependency>
+            <groupId>springframework</groupId>
+            <artifactId>spring</artifactId>
+            <version>2.5.5</version>
+            <type>jar</type>
+            <url>http://www.springframework.org/</url>
+        </dependency>
+        <!-- FindBugs dependencies -->
+        <dependency>
+            <groupId>maven-plugins</groupId>
+            <artifactId>maven-findbugs-plugin</artifactId>
+            <version>1.0</version>
+            <type>plugin</type>
+        </dependency>
+    </dependencies>
+    <reports>
+        <report>maven-jxr-plugin</report>
+        <report>maven-findbugs-plugin</report>
+        <report>maven-checkstyle-plugin</report>
+        <report>maven-jdepend-plugin</report>
+        <report>maven-changes-plugin</report>
+        <report>maven-changelog-plugin</report>
+        <report>maven-developer-activity-plugin</report>
+        <report>maven-file-activity-plugin</report>
+        <report>maven-license-plugin</report>
+        <report>maven-javadoc-plugin</report>
+        <report>maven-junit-report-plugin</report>
+        <report>maven-linkcheck-plugin</report>
+        <report>maven-tasklist-plugin</report>
+    </reports>
+</project>
+
